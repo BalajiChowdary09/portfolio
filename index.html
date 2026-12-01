@@ -135,7 +135,7 @@
     color: var(--muted);
     font-weight: 400;
     margin-bottom: 2.4rem;
-    max-width: 540px;
+    max-width: 560px;
   }
   .hero-title span { color: var(--accent2); font-weight: 500; }
   .hero-cta-row {
@@ -258,7 +258,6 @@
     margin-bottom: 0.3rem;
   }
   .stat-label { font-size: 12px; color: var(--muted); }
-  .skills-section { }
   .skills-title {
     font-size: 13px;
     font-weight: 600;
@@ -266,6 +265,17 @@
     text-transform: uppercase;
     color: var(--muted);
     margin-bottom: 1rem;
+  }
+  .skill-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .skill-group-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 0.45rem;
+    font-family: 'Space Mono', monospace;
   }
   .skills-grid {
     display: flex;
@@ -342,7 +352,7 @@
   }
   .project-name {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: -0.01em;
   }
@@ -351,6 +361,19 @@
     font-size: 14px;
     line-height: 1.7;
     flex: 1;
+  }
+  .project-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .project-bullets li::before {
+    content: '▸ ';
+    color: var(--accent2);
   }
   .project-tags {
     display: flex;
@@ -383,9 +406,8 @@
   }
   .metric-label { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
-  /* ── CERT & ACHIEVEMENTS ── */
-  #extra { background: var(--bg2); }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  /* ── CERTIFICATIONS ── */
+  #certs { background: var(--bg2); }
   .extra-label {
     font-size: 12px;
     font-weight: 600;
@@ -394,6 +416,11 @@
     color: var(--accent2);
     margin-bottom: 1.2rem;
     font-family: 'Space Mono', monospace;
+  }
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
   }
   .cert-card {
     background: var(--bg3);
@@ -409,30 +436,8 @@
     flex-shrink: 0;
     margin-top: 2px;
   }
-  .cert-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
-  .cert-issuer { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
-  .cert-year {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    color: var(--accent2);
-  }
-  .achievement-item {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 1rem 0;
-    border-bottom: 0.5px solid var(--border);
-  }
-  .achievement-item:last-child { border-bottom: none; }
-  .ach-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex-shrink: 0;
-    margin-top: 6px;
-  }
-  .ach-text { font-size: 14px; color: var(--muted); line-height: 1.6; }
-  .ach-text strong { color: var(--text); }
+  .cert-name { font-weight: 600; font-size: 14.5px; margin-bottom: 4px; }
+  .cert-issuer { color: var(--muted); font-size: 13px; }
 
   /* ── CONTACT ── */
   #contact {
@@ -507,7 +512,6 @@
   /* ── RESPONSIVE ── */
   @media (max-width: 700px) {
     .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .two-col { grid-template-columns: 1fr; }
     .stat-row { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 480px) {
@@ -533,7 +537,7 @@
     <li><a href="#home">Home</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#extra">Certs</a></li>
+    <li><a href="#certs">Certifications</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -543,13 +547,13 @@
   <div class="hero-glow"></div>
   <div class="hero-tag">
     <span class="hero-tag-dot"></span>
-    Available for opportunities
+    Guntur, Andhra Pradesh, India
   </div>
   <p class="hero-greeting">Hello! I Am</p>
   <h1 class="hero-name">Eluru Prem<br>Praneeth Balaji</h1>
   <p class="hero-title">
-    CS Engineering Student &amp; Python Developer<br>
-    <span>KL University · Andhra Pradesh</span>
+    Computer Science Undergraduate &amp; Python Developer<br>
+    <span>Flask · FastAPI · React.js · NLP</span>
   </p>
   <div class="hero-cta-row">
     <a class="btn-primary" href="#projects">View Projects →</a>
@@ -566,24 +570,24 @@
   <div class="container">
     <div class="about-grid">
       <div class="about-text fade-in">
-        <p class="section-label">About Me</p>
-        <h2 class="section-title">Building with Python,<br>Solving with Data</h2>
+        <p class="section-label">Profile</p>
+        <h2 class="section-title">Building Practical<br>Software Solutions</h2>
         <div class="section-divider"></div>
-        <p>Motivated <strong>Computer Science undergraduate</strong> at KL University with a strong foundation in Python, SQL, and problem solving. Passionate about building practical software solutions and continuously improving through hands-on learning.</p>
-        <p>I enjoy turning real-world problems into clean, efficient code — whether it's analyzing data with Pandas, building NLP pipelines, or automating workflows with RPA tools.</p>
+        <p>Motivated <strong>Computer Science undergraduate</strong> with a strong foundation in Python, SQL, and problem solving. Interested in building practical software solutions and continuously improving technical skills through hands-on learning.</p>
+        <p>Experienced across backend APIs, frontend interfaces, relational databases, and text analysis workflows.</p>
 
         <div class="stat-row">
           <div class="stat-card">
-            <div class="stat-number">1K+</div>
-            <div class="stat-label">Problems Solved on CodeChef</div>
+            <div class="stat-number">2</div>
+            <div class="stat-label">Featured Projects</div>
           </div>
           <div class="stat-card">
             <div class="stat-number">2</div>
-            <div class="stat-label">Projects Shipped</div>
+            <div class="stat-label">Certifications</div>
           </div>
           <div class="stat-card">
-            <div class="stat-number">1</div>
-            <div class="stat-label">Certification Earned</div>
+            <div class="stat-number">2023</div>
+            <div class="stat-label">B.Tech Started</div>
           </div>
         </div>
       </div>
@@ -591,27 +595,57 @@
       <div class="fade-in" style="display:flex; flex-direction:column; gap:2rem;">
         <div>
           <p class="skills-title">Technical Skills</p>
-          <div class="skills-grid">
-            <span class="skill-chip">Python</span>
-            <span class="skill-chip">SQL</span>
-            <span class="skill-chip">Pandas</span>
-            <span class="skill-chip">NLTK</span>
-            <span class="skill-chip">TextBlob</span>
-            <span class="skill-chip">OOP</span>
-            <span class="skill-chip">DSA</span>
-            <span class="skill-chip">NLP</span>
-            <span class="skill-chip">GitHub</span>
-            <span class="skill-chip">VS Code</span>
-            <span class="skill-chip">PyCharm</span>
-            <span class="skill-chip">Jupyter</span>
+          <div class="skill-groups">
+            <div>
+              <p class="skill-group-label">Programming Languages</p>
+              <div class="skills-grid">
+                <span class="skill-chip">Python</span>
+              </div>
+            </div>
+            <div>
+              <p class="skill-group-label">Backend Development</p>
+              <div class="skills-grid">
+                <span class="skill-chip">Flask</span>
+                <span class="skill-chip">FastAPI</span>
+                <span class="skill-chip">REST API Development</span>
+              </div>
+            </div>
+            <div>
+              <p class="skill-group-label">Frontend Development</p>
+              <div class="skills-grid">
+                <span class="skill-chip">HTML</span>
+                <span class="skill-chip">CSS</span>
+                <span class="skill-chip">JavaScript</span>
+                <span class="skill-chip">React.js</span>
+              </div>
+            </div>
+            <div>
+              <p class="skill-group-label">Databases &amp; Platforms</p>
+              <div class="skills-grid">
+                <span class="skill-chip">SQL</span>
+                <span class="skill-chip">SQLite</span>
+                <span class="skill-chip">GitHub</span>
+                <span class="skill-chip">VS Code</span>
+              </div>
+            </div>
+            <div>
+              <p class="skill-group-label">Core Concepts</p>
+              <div class="skills-grid">
+                <span class="skill-chip">OOP</span>
+                <span class="skill-chip">DSA</span>
+                <span class="skill-chip">DBMS</span>
+                <span class="skill-chip">API Integration</span>
+              </div>
+            </div>
           </div>
         </div>
+
         <div>
           <p class="skills-title">Education</p>
           <div class="edu-card">
-            <p class="edu-degree">B.Tech – Computer Science &amp; Engineering</p>
+            <p class="edu-degree">B.Tech - Computer Science and Engineering</p>
             <p class="edu-school">KL University</p>
-            <p class="edu-year">2023 – Present</p>
+            <p class="edu-year">2023 Present</p>
           </div>
           <div class="edu-card">
             <p class="edu-degree">Intermediate (Class XII)</p>
@@ -633,30 +667,31 @@
 <section id="projects">
   <div class="container">
     <p class="section-label fade-in">Projects</p>
-    <h2 class="section-title fade-in">Things I've Built</h2>
+    <h2 class="section-title fade-in">Featured Projects</h2>
     <div class="section-divider fade-in"></div>
     <div class="projects-grid">
 
       <div class="project-card fade-in">
         <div class="project-icon">📊</div>
         <div class="project-name">Content Management System</div>
-        <p class="project-desc">
-          A Student Data Analyzer built with Python and Pandas that processes and visualizes student performance data. Features optimized sorting and filtering algorithms for fast data retrieval and educator insights.
-        </p>
+        <ul class="project-bullets">
+          <li>Architected a Student Data Analyzer using Python and Pandas, boosting data processing efficiency by 50%.</li>
+          <li>Optimized sorting and filtering algorithms, accelerating data retrieval speed by 30%.</li>
+          <li>Generated insights that empowered educators to enhance student performance by 25% through data-driven decisions.</li>
+        </ul>
         <div class="project-tags">
           <span class="tag">Python</span>
           <span class="tag">Pandas</span>
-          <span class="tag">Data Analysis</span>
           <span class="tag">Algorithms</span>
         </div>
         <div class="project-metrics">
           <div class="metric">
             <div class="metric-val">+50%</div>
-            <div class="metric-label">Processing Speed</div>
+            <div class="metric-label">Processing Efficiency</div>
           </div>
           <div class="metric">
             <div class="metric-val">+30%</div>
-            <div class="metric-label">Retrieval Faster</div>
+            <div class="metric-label">Retrieval Speed</div>
           </div>
           <div class="metric">
             <div class="metric-val">+25%</div>
@@ -667,16 +702,18 @@
 
       <div class="project-card fade-in">
         <div class="project-icon">💬</div>
-        <div class="project-name">Social Media Comment Analysis</div>
-        <p class="project-desc">
-          An NLP-powered comment analysis system that classifies sentiment, extracts keywords, and provides actionable insights from social media data using tokenization and advanced text processing.
-        </p>
+        <div class="project-name">Social Media Comment Analysis using Text Analysis</div>
+        <ul class="project-bullets">
+          <li>Engineered a Social Media Comment Analysis system using Python and Natural Language Processing (NLP), improving sentiment classification accuracy by 50%.</li>
+          <li>Implemented advanced text analysis techniques such as tokenization, sentiment analysis, and keyword extraction, reducing comment processing time by 30%.</li>
+          <li>Optimized data handling using Pandas, NLTK, and TextBlob libraries, enabling actionable insights that enhanced audience engagement and decision-making by 40%.</li>
+        </ul>
         <div class="project-tags">
           <span class="tag">Python</span>
           <span class="tag">NLP</span>
+          <span class="tag">Pandas</span>
           <span class="tag">NLTK</span>
           <span class="tag">TextBlob</span>
-          <span class="tag">Pandas</span>
         </div>
         <div class="project-metrics">
           <div class="metric">
@@ -689,7 +726,7 @@
           </div>
           <div class="metric">
             <div class="metric-val">+40%</div>
-            <div class="metric-label">Engagement Insight</div>
+            <div class="metric-label">Audience Engagement</div>
           </div>
         </div>
       </div>
@@ -698,39 +735,27 @@
   </div>
 </section>
 
-<!-- CERT + ACHIEVEMENTS -->
-<section id="extra">
+<!-- CERTIFICATIONS -->
+<section id="certs">
   <div class="container">
     <p class="section-label fade-in">Credentials</p>
-    <h2 class="section-title fade-in">Certifications &amp; Achievements</h2>
+    <h2 class="section-title fade-in">Certifications</h2>
     <div class="section-divider fade-in"></div>
-    <div class="two-col">
+    <div class="certs-grid fade-in">
 
-      <div class="fade-in">
-        <p class="extra-label">Certifications</p>
-        <div class="cert-card">
-          <div class="cert-icon">🤖</div>
-          <div>
-            <p class="cert-name">Automation Anywhere Certified Essentials RPA Professional</p>
-            <p class="cert-issuer">Automation Anywhere University · Automation 360</p>
-            <p class="cert-year">Earned Dec 2023 · Valid till Dec 2025</p>
-          </div>
+      <div class="cert-card">
+        <div class="cert-icon">🐙</div>
+        <div>
+          <p class="cert-name">GitHub Foundations</p>
+          <p class="cert-issuer">GitHub</p>
         </div>
       </div>
 
-      <div class="fade-in">
-        <p class="extra-label">Achievements</p>
-        <div class="achievement-item">
-          <div class="ach-dot"></div>
-          <p class="ach-text"><strong>1,000+ programming problems</strong> solved on CodeChef, consistently improving algorithmic thinking and competitive coding skills.</p>
-        </div>
-        <div class="achievement-item">
-          <div class="ach-dot"></div>
-          <p class="ach-text">Avid reader of <strong>Indian mythology and epics</strong> including the Ramayana and Mahabharata — shapes a strong sense of narrative and problem framing.</p>
-        </div>
-        <div class="achievement-item">
-          <div class="ach-dot"></div>
-          <p class="ach-text">Actively contributing to <strong>open-source projects</strong> on GitHub and building a public portfolio of Python tools.</p>
+      <div class="cert-card">
+        <div class="cert-icon">🤖</div>
+        <div>
+          <p class="cert-name">Automation Anywhere Certified Advanced RPA Professional</p>
+          <p class="cert-issuer">Automation Anywhere</p>
         </div>
       </div>
 
@@ -741,25 +766,28 @@
 <!-- CONTACT -->
 <section id="contact">
   <div class="container fade-in">
-    <p class="section-label">Contact</p>
-    <h2 class="section-title">Let's Work Together</h2>
+    <p class="section-label">Links &amp; Contact</p>
+    <h2 class="section-title">Get In Touch</h2>
     <div class="section-divider" style="margin:1.2rem auto 1.6rem;"></div>
     <p class="contact-sub">
-      I'm currently looking for internships and collaborative opportunities where I can contribute, learn, and grow as a developer. Let's connect!
+      Guntur, Andhra Pradesh, India · Feel free to reach out via email, phone, or my links below.
     </p>
     <a class="contact-email" href="mailto:2300031032cseh1@gmail.com">
       📧 2300031032cseh1@gmail.com
     </a>
     <br>
     <div class="social-row">
-      <a class="social-btn" href="https://www.linkedin.com/in/e-prem-praneeth-balaji-80377a336" target="_blank" rel="noopener">
-        🔗 LinkedIn
+      <a class="social-btn" href="https://portfolio-mu-dun-jpfqdyfu6c.vercel.app/" target="_blank" rel="noopener">
+        🌐 Portfolio
       </a>
       <a class="social-btn" href="https://github.com/BalajiChowdary09" target="_blank" rel="noopener">
         ⌨️ GitHub
       </a>
+      <a class="social-btn" href="https://www.linkedin.com/in/e-prem-praneeth-balaji-80377a336" target="_blank" rel="noopener">
+        🔗 LinkedIn
+      </a>
       <a class="social-btn" href="tel:+917093120760">
-        📱 +91 70931 20760
+        📱 +917093120760
       </a>
     </div>
   </div>
@@ -767,7 +795,7 @@
 
 <!-- FOOTER -->
 <footer>
-  <p>© 2025 Eluru Prem Praneeth Balaji · Built with ♥ · <a href="https://github.com/BalajiChowdary09" target="_blank">GitHub</a></p>
+  <p>© 2026 Eluru Prem Praneeth Balaji · <a href="https://portfolio-mu-dun-jpfqdyfu6c.vercel.app/" target="_blank" rel="noopener">Portfolio</a> · <a href="https://github.com/BalajiChowdary09" target="_blank" rel="noopener">GitHub</a></p>
 </footer>
 
 <script>
